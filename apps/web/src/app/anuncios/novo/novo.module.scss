@@ -1,0 +1,344 @@
+@import '../../../styles/variables';
+
+.backBtn {
+  background: none;
+  border: none;
+  color: $white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  &:hover { background: rgba($electric, 0.1); }
+}
+
+.headerTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: $white;
+}
+
+// ─── LOADING ──────────────────────────────────────────────────────────────────
+.loadingRow {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid $border;
+  border-top-color: $electric;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── SEM SOLICITAÇÕES ─────────────────────────────────────────────────────────
+.semSolicitacoes {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  color: $muted;
+  font-size: 13px;
+  line-height: 1.6;
+
+  p + p { margin-top: 4px; }
+}
+
+// ─── LISTA DE SOLICITAÇÕES ────────────────────────────────────────────────────
+.solicitacoesList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.solCard {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover { border-color: rgba($electric, 0.4); }
+}
+
+.solCardActive {
+  border-color: $electric;
+  box-shadow: 0 0 16px rgba($electric, 0.15);
+}
+
+.solThumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.solThumbEmpty {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background: $surface;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.solInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.solTipo {
+  font-size: 11px;
+  color: $muted;
+  margin-bottom: 2px;
+}
+
+.solTitulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: $white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.solLocal {
+  font-size: 12px;
+  color: $muted;
+  margin-top: 2px;
+}
+
+.solValorMin {
+  font-size: 12px;
+  color: $muted;
+  margin-top: 2px;
+  strong { color: $electric; }
+}
+
+.solRadio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid $border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.solRadioActive {
+  border-color: $electric;
+  background: $electric;
+}
+
+.solRadioDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+// ─── VALOR E COMISSÃO ────────────────────────────────────────────────────────
+.valorRow {
+  display: flex;
+  gap: 12px;
+}
+
+.labeledInput {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 11px;
+    color: $muted;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.valorInput {
+  position: relative;
+}
+
+.valorPrefix {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $muted;
+  font-weight: 700;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.valorHint {
+  font-size: 11px;
+  color: $muted;
+}
+
+// ─── TEXTAREA ─────────────────────────────────────────────────────────────────
+.textarea {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 13px 16px;
+  color: $white;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  resize: vertical;
+  min-height: 100px;
+  font-family: $font-sans;
+  transition: border-color 0.2s;
+
+  &::placeholder { color: $muted; }
+  &:focus { border-color: $electric; }
+}
+
+// ─── OPÇÕES DE MÍDIA ──────────────────────────────────────────────────────────
+.opcoesMedias {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.opcaoBtn {
+  flex: 1;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 12px;
+  color: $muted;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+
+  span { font-size: 22px; }
+  &:hover { border-color: rgba($electric, 0.4); color: $white; }
+}
+
+.opcaoBtnAtivo {
+  border-color: $electric;
+  color: $electric;
+  background: rgba($electric, 0.05);
+}
+
+// ─── UPLOAD ───────────────────────────────────────────────────────────────────
+.uploadArea {
+  background: $surface;
+  border: 2px dashed $border;
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+
+  &:hover {
+    border-color: $electric;
+    background: rgba($electric, 0.04);
+  }
+}
+
+.uploadIcon { font-size: 32px; }
+
+.uploadLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: $white;
+}
+
+.uploadHint {
+  font-size: 12px;
+  color: $muted;
+}
+
+.previews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.previewItem {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 1;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.removeBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+// ─── ERRO + ACTIONS ───────────────────────────────────────────────────────────
+.erro {
+  background: rgba($red, 0.15);
+  border: 1px solid rgba($red, 0.3);
+  color: $red;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.actions {
+  margin-top: 24px;
+  padding-bottom: 24px;
+}
+
+// ─── BLOQUEADO ────────────────────────────────────────────────────────────────
+.bloqueado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  gap: 16px;
+  text-align: center;
+
+  span { font-size: 52px; }
+  p { color: $muted; font-size: 15px; line-height: 1.6; }
+}

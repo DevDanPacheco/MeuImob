@@ -1,0 +1,127 @@
+@import '../../styles/variables';
+
+.container {
+  padding: 40px 24px 80px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, $electric-bright, #74C5FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: $muted;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  input { margin-bottom: 10px; }
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  input { margin-bottom: 10px; }
+}
+
+.erro {
+  background: rgba($red, 0.15);
+  border: 1px solid rgba($red, 0.3);
+  color: $red;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.link {
+  text-align: center;
+  color: $muted;
+  font-size: 14px;
+  margin-top: 20px;
+
+  a { color: $electric; font-weight: 600; }
+}
+
+// ─── Tipo seleção ────────────────────────────────────────────────────────────
+.tipoGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tipoCard {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover { border-color: rgba($electric, 0.4); }
+}
+
+.tipoCardActive {
+  border-color: $electric;
+  box-shadow: 0 0 16px rgba($electric, 0.2);
+}
+
+.tipoEmoji { font-size: 28px; flex-shrink: 0; }
+
+.tipoLabel {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.tipoDesc {
+  color: $muted;
+  font-size: 12px;
+}
+
+.radio {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid $border;
+  @include flex-center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.radioActive {
+  border-color: $electric;
+  background: $electric;
+}
+
+.radioDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}

@@ -1,0 +1,326 @@
+@import '../../styles/variables';
+
+// ─── BUSCA ────────────────────────────────────────────────────────────────────
+.filtroToggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  &:hover { background: rgba($electric, 0.1); }
+}
+
+.buscaBar {
+  display: flex;
+  gap: 8px;
+  padding: 14px 0 12px;
+}
+
+.buscaInput {
+  flex: 1;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 11px 16px;
+  color: $white;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &::placeholder { color: $muted; }
+  &:focus { border-color: $electric; }
+}
+
+.buscaBtn {
+  background: $electric;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+  &:hover { opacity: 0.85; }
+}
+
+// ─── CHIPS DE TIPO ────────────────────────────────────────────────────────────
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.chip {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: $muted;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  &:hover { border-color: rgba($electric, 0.4); color: $white; }
+}
+
+.chipActive {
+  background: rgba($electric, 0.15);
+  border-color: $electric;
+  color: $electric;
+}
+
+// ─── FILTROS AVANÇADOS ────────────────────────────────────────────────────────
+.filtrosBox {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.filtroRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.filtroItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  label {
+    font-size: 11px;
+    color: $muted;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  input, select {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+}
+
+.limparFiltros {
+  background: none;
+  border: 1px solid $border;
+  color: $muted;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+  margin-top: auto;
+
+  &:hover { border-color: $red; color: $red; }
+}
+
+// ─── RESULTADO ────────────────────────────────────────────────────────────────
+.resultHeader {
+  margin-bottom: 14px;
+}
+
+.resultCount {
+  font-size: 13px;
+  color: $muted;
+  font-weight: 600;
+}
+
+// ─── SKELETON ─────────────────────────────────────────────────────────────────
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 16px;
+  height: 220px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+// ─── EMPTY STATE ──────────────────────────────────────────────────────────────
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 20px;
+  gap: 12px;
+
+  span { font-size: 52px; }
+  p { font-size: 14px; color: $muted; }
+}
+
+// ─── CARDS ────────────────────────────────────────────────────────────────────
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.1s;
+
+  &:hover {
+    border-color: rgba($electric, 0.4);
+    transform: translateY(-2px);
+  }
+  &:active { transform: translateY(0); }
+}
+
+.cardImg {
+  position: relative;
+  height: 180px;
+  background: $surface;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.cardImgPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+}
+
+.cardFinalidade {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.cardBody {
+  padding: 14px;
+}
+
+.cardValor {
+  font-size: 20px;
+  font-weight: 800;
+  color: $electric;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.cardTitulo {
+  font-size: 15px;
+  font-weight: 700;
+  color: $white;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardLocal {
+  font-size: 13px;
+  color: $muted;
+  margin-bottom: 10px;
+}
+
+.cardCarac {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+
+  span {
+    font-size: 13px;
+    color: $muted-light;
+    font-weight: 600;
+  }
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid $border;
+  padding-top: 10px;
+}
+
+.cardCorretor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.corretorNome {
+  font-size: 13px;
+  color: $muted;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.verificado {
+  font-size: 10px;
+  background: rgba($green, 0.2);
+  color: $green;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.cardInteresses {
+  font-size: 13px;
+  color: $muted;
+  font-weight: 600;
+}
+
+// ─── LOADING MORE ─────────────────────────────────────────────────────────────
+.loadingMore {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid $border;
+  border-top-color: $electric;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,80 @@
+// ─── VARIÁVEIS ────────────────────────────────────────────────────────────────
+$bg:             #050D1A;
+$bg-alt:         #091426;
+$surface:        #0D1F35;
+$card:           #112340;
+$border:         #1A3355;
+$electric:       #1A8FFF;
+$electric-bright:#4DAEFF;
+$electric-glow:  rgba(26, 143, 255, 0.2);
+$white:          #F0F7FF;
+$muted:          #6B8CAE;
+$muted-light:    #8AAECE;
+$green:          #00D68F;
+$red:            #FF4D6A;
+$yellow:         #FFB830;
+
+// ─── TIPOGRAFIA ───────────────────────────────────────────────────────────────
+$font-sans: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+$font-serif: 'Georgia', serif;
+
+// ─── BREAKPOINTS ─────────────────────────────────────────────────────────────
+$mobile:  480px;
+$tablet:  768px;
+$desktop: 1024px;
+
+// ─── MIXINS ───────────────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin card {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+@mixin glow($color: $electric) {
+  box-shadow: 0 4px 20px rgba($color, 0.25);
+}
+
+@mixin btn-primary {
+  background: linear-gradient(135deg, $electric, #0066CC);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  @include glow($electric);
+  transition: opacity 0.2s, transform 0.1s;
+
+  &:hover { opacity: 0.9; }
+  &:active { transform: scale(0.98); }
+}
+
+@mixin btn-outline {
+  background: transparent;
+  color: $electric;
+  border: 1px solid $electric;
+  border-radius: 14px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+
+  &:hover { background: rgba($electric, 0.08); }
+}

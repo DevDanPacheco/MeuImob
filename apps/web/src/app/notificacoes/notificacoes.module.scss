@@ -1,0 +1,120 @@
+@import '../../styles/variables';
+
+.backBtn {
+  background: none;
+  border: none;
+  color: $white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  &:hover { background: rgba($electric, 0.1); }
+}
+
+.headerTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: $white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerBadge {
+  background: $red;
+  color: $white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.lerTodasBtn {
+  background: none;
+  border: none;
+  color: $electric;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  &:disabled { opacity: 0.5; }
+}
+
+// ─── LOADING ──────────────────────────────────────────────────────────────────
+.loadingFull {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid $border;
+  border-top-color: $electric;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ─── EMPTY ────────────────────────────────────────────────────────────────────
+.emptyState { text-align: center; padding: 60px 20px; }
+.emptyIcon  { font-size: 48px; margin-bottom: 12px; }
+.emptyTitle { font-size: 16px; font-weight: 700; color: $white; margin-bottom: 6px; }
+.emptyDesc  { font-size: 13px; color: $muted; line-height: 1.6; }
+
+// ─── ITEM ─────────────────────────────────────────────────────────────────────
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid $border;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 4px;
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: rgba($electric, 0.04); }
+}
+
+.itemNaoLida {
+  background: rgba($electric, 0.05);
+  border-radius: 10px;
+  padding: 14px 12px;
+  margin: 0 -12px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $electric;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.itemBody { flex: 1; }
+
+.itemTitulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: $white;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+
+.itemCorpo {
+  font-size: 13px;
+  color: $muted-light;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.itemData {
+  font-size: 11px;
+  color: $muted;
+}

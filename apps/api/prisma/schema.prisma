@@ -1,0 +1,276 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── ENUMS ────────────────────────────────────────────────────────────────────
+
+enum UserType {
+  DONO        // Dono do imóvel
+  CORRETOR    // Corretor autônomo
+  IMOBILIARIA // Empresa imobiliária
+  COMPRADOR   // Comprador / inquilino
+}
+
+enum ImovelTipo {
+  CASA
+  APARTAMENTO
+  COBERTURA
+  TERRENO
+  COMERCIAL
+}
+
+enum ImovelFinalidade {
+  VENDA
+  ALUGUEL
+}
+
+enum SolicitacaoStatus {
+  ABERTA      // Aguardando corretores
+  EM_ANALISE  // Janela de 48h ativa
+  ATIVA       // Imóvel no ar
+  VENDIDA     // Negócio fechado
+  CANCELADA
+}
+
+enum PropostaStatus {
+  PENDENTE
+  ACEITA
+  RECUSADA
+  CANCELADA
+}
+
+enum AnuncioStatus {
+  ATIVO
+  PAUSADO
+  VENDIDO
+  CANCELADO
+}
+
+// ─── MODELS ───────────────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  nome          String
+  email         String    @unique
+  senha         String    // bcrypt hash
+  tipo          UserType
+  avatar        String?
+  bio           String?
+  telefone      String?
+  creci         String?   // Apenas CORRETOR / IMOBILIARIA
+  creciVerified Boolean   @default(false)
+  cidade        String?
+  estado        String?
+  latitude      Float?
+  longitude     Float?
+  ativo         Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relações
+  solicitacoes    Solicitacao[]     // imóveis que criou (DONO)
+  propostas       Proposta[]        // propostas que enviou (CORRETOR/IMOB)
+  anuncios        Anuncio[]         // anúncios ativos (CORRETOR/IMOB)
+  interesses      Interesse[]       // imóveis que marcou interesse (COMPRADOR)
+  avaliacoesDadas Avaliacao[]       @relation("AvaliadorRelation")
+  avaliacoesRecebidas Avaliacao[]   @relation("AvaliadoRelation")
+  mensagensEnviadas Mensagem[]      @relation("RemetenteRelation")
+  chats           ChatParticipant[]
+  pushSubscriptions PushSubscription[]
+  vinculo         Vinculo?          // CORRETOR vinculado a IMOBILIARIA
+  corretores      Vinculo[]         @relation("ImobiliariaRelation") // IMOBILIARIA tem corretores
+
+  @@map("users")
+}
+
+model Vinculo {
+  id           String   @id @default(cuid())
+  corretorId   String   @unique
+  imobiliariaId String
+  createdAt    DateTime @default(now())
+
+  corretor    User @relation(fields: [corretorId], references: [id])
+  imobiliaria User @relation("ImobiliariaRelation", fields: [imobiliariaId], references: [id])
+
+  @@map("vinculos")
+}
+
+model Solicitacao {
+  id          String            @id @default(cuid())
+  donoId      String
+  tipo        ImovelTipo
+  finalidade  ImovelFinalidade
+  titulo      String
+  descricao   String
+  endereco    String
+  cidade      String
+  estado      String
+  latitude    Float?
+  longitude   Float?
+  area        Float             // m²
+  quartos     Int?
+  banheiros   Int?
+  vagas       Int?
+  valorMinimo Float
+  status      SolicitacaoStatus @default(ABERTA)
+  expiresAt   DateTime?         // janela de 48h
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  dono      User       @relation(fields: [donoId], references: [id])
+  midias    Midia[]
+  propostas Proposta[]
+  anuncios  Anuncio[]
+
+  @@map("solicitacoes")
+}
+
+model Midia {
+  id            String   @id @default(cuid())
+  solicitacaoId String?
+  anuncioId     String?
+  url           String
+  tipo          String   // "image" | "video"
+  ordem         Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  solicitacao Solicitacao? @relation(fields: [solicitacaoId], references: [id])
+  anuncio     Anuncio?     @relation(fields: [anuncioId], references: [id])
+
+  @@map("midias")
+}
+
+model Proposta {
+  id            String        @id @default(cuid())
+  solicitacaoId String
+  corretorId    String
+  valor         Float         // deve ser >= valorMinimo da solicitação
+  comissao      Float         // percentual ex: 3.0
+  mensagem      String?       // pitch do corretor para o dono
+  status        PropostaStatus @default(PENDENTE)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  solicitacao Solicitacao @relation(fields: [solicitacaoId], references: [id])
+  corretor    User        @relation(fields: [corretorId], references: [id])
+
+  @@unique([solicitacaoId, corretorId])
+  @@map("propostas")
+}
+
+model Anuncio {
+  id            String       @id @default(cuid())
+  solicitacaoId String
+  corretorId    String
+  valor         Float
+  comissao      Float
+  descricao     String?
+  status        AnuncioStatus @default(ATIVO)
+  views         Int          @default(0)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  solicitacao Solicitacao @relation(fields: [solicitacaoId], references: [id])
+  corretor    User        @relation(fields: [corretorId], references: [id])
+  midias      Midia[]
+  interesses  Interesse[]
+
+  @@map("anuncios")
+}
+
+model Interesse {
+  id        String   @id @default(cuid())
+  userId    String
+  anuncioId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id])
+  anuncio Anuncio @relation(fields: [anuncioId], references: [id])
+
+  @@unique([userId, anuncioId])
+  @@map("interesses")
+}
+
+model Avaliacao {
+  id         String   @id @default(cuid())
+  avaliadorId String
+  avaliadoId  String
+  anuncioId   String?
+  nota        Int      // 1-5
+  comentario  String?
+  createdAt   DateTime @default(now())
+
+  avaliador User @relation("AvaliadorRelation", fields: [avaliadorId], references: [id])
+  avaliado  User @relation("AvaliadoRelation", fields: [avaliadoId], references: [id])
+
+  @@map("avaliacoes")
+}
+
+model Chat {
+  id        String   @id @default(cuid())
+  anuncioId String?
+  createdAt DateTime @default(now())
+
+  participantes ChatParticipant[]
+  mensagens     Mensagem[]
+
+  @@map("chats")
+}
+
+model ChatParticipant {
+  id     String @id @default(cuid())
+  chatId String
+  userId String
+
+  chat Chat @relation(fields: [chatId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([chatId, userId])
+  @@map("chat_participants")
+}
+
+model Mensagem {
+  id         String   @id @default(cuid())
+  chatId     String
+  remetenteId String
+  texto      String
+  lida       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  chat      Chat @relation(fields: [chatId], references: [id])
+  remetente User @relation("RemetenteRelation", fields: [remetenteId], references: [id])
+
+  @@map("mensagens")
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("push_subscriptions")
+}
+
+model Notificacao {
+  id        String   @id @default(cuid())
+  userId    String
+  titulo    String
+  corpo     String
+  lida      Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+
+  @@map("notificacoes")
+}

@@ -1,0 +1,248 @@
+@import 'variables';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: $bg;
+  color: $white;
+  font-family: $font-sans;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+a {
+  color: $electric;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+button {
+  font-family: $font-sans;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  font-family: $font-sans;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 13px 16px;
+  color: $white;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &::placeholder { color: $muted; }
+  &:focus { border-color: $electric; }
+}
+
+// ─── LAYOUT ───────────────────────────────────────────────────────────────────
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  background: $bg;
+
+  @media (min-width: $tablet) {
+    box-shadow: 0 0 60px $electric-glow;
+  }
+}
+
+.screen {
+  padding: 16px 20px;
+  padding-bottom: 80px; // espaço para o nav bar
+}
+
+// ─── HEADER ───────────────────────────────────────────────────────────────────
+.header {
+  @include flex-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid $border;
+  position: sticky;
+  top: 0;
+  background: $bg;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+
+  .logo {
+    font-size: 20px;
+    font-weight: 800;
+    background: linear-gradient(135deg, $electric-bright, #74C5FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+}
+
+// ─── BOTTOM NAV ───────────────────────────────────────────────────────────────
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: #0A1628;
+  border-top: 1px solid $border;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0 18px;
+  z-index: 20;
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: $muted;
+    font-size: 10px;
+    font-weight: 400;
+    transition: color 0.2s;
+
+    .nav-icon { font-size: 20px; }
+    .nav-dot {
+      width: 0;
+      height: 4px;
+      border-radius: 2px;
+      background: $electric;
+      transition: width 0.2s;
+      margin-top: -2px;
+    }
+
+    &.active {
+      color: $electric;
+      font-weight: 700;
+      .nav-dot { width: 4px; }
+    }
+  }
+}
+
+// ─── CARDS ────────────────────────────────────────────────────────────────────
+.card {
+  @include card;
+  margin-bottom: 14px;
+}
+
+// ─── TAGS ─────────────────────────────────────────────────────────────────────
+.tag {
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  &--blue   { background: rgba($electric, 0.15); color: $electric; }
+  &--green  { background: rgba($green, 0.15);    color: $green; }
+  &--yellow { background: rgba($yellow, 0.15);   color: $yellow; }
+  &--muted  { background: rgba($muted, 0.15);    color: $muted; }
+  &--red    { background: rgba($red, 0.15);      color: $red; }
+}
+
+// ─── BUTTONS ──────────────────────────────────────────────────────────────────
+.btn {
+  &--primary { @include btn-primary; }
+  &--outline { @include btn-outline; }
+  &--small {
+    padding: 8px 14px;
+    font-size: 12px;
+    border-radius: 10px;
+    width: auto;
+  }
+}
+
+// ─── AVATARS ──────────────────────────────────────────────────────────────────
+.avatar {
+  border-radius: 50%;
+  background: linear-gradient(135deg, $electric, #0044AA);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  @include glow($electric);
+
+  &--sm { width: 32px; height: 32px; font-size: 11px; }
+  &--md { width: 44px; height: 44px; font-size: 15px; }
+  &--lg { width: 72px; height: 72px; font-size: 24px; }
+}
+
+// ─── SECTION TITLE ────────────────────────────────────────────────────────────
+.section-title {
+  font-size: 11px;
+  color: $muted;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 14px;
+  margin-top: 6px;
+}
+
+// ─── DIVIDER ─────────────────────────────────────────────────────────────────
+.divider {
+  height: 1px;
+  background: $border;
+  margin: 14px 0;
+}
+
+// ─── STAT BOX ─────────────────────────────────────────────────────────────────
+.stat-boxes {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background: $surface;
+  border-radius: 14px;
+  padding: 14px 12px;
+  flex: 1;
+  text-align: center;
+  border: 1px solid $border;
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    &--blue   { color: $electric; }
+    &--green  { color: $green; }
+    &--yellow { color: $yellow; }
+  }
+  .stat-label {
+    font-size: 11px;
+    color: $muted;
+    margin-top: 2px;
+  }
+}
+
+// ─── PROGRESS BAR ─────────────────────────────────────────────────────────────
+.progress-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+
+  .step {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: $border;
+    transition: all 0.3s;
+
+    &.active {
+      background: $electric;
+      box-shadow: 0 0 8px $electric;
+    }
+  }
+}

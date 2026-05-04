@@ -1,0 +1,387 @@
+@import '../../../styles/variables';
+
+// ─── LOADING ──────────────────────────────────────────────────────────────────
+.loadingFull {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid $border;
+  border-top-color: $electric;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── HEADER FLUTUANTE ─────────────────────────────────────────────────────────
+.floatingHeader {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  z-index: 20;
+}
+
+.backBtn {
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+  &:hover { background: rgba(0, 0, 0, 0.7); }
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+}
+
+.shareBtn {
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  font-size: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+  &:hover { background: rgba(0, 0, 0, 0.7); }
+}
+
+// ─── GALERIA ──────────────────────────────────────────────────────────────────
+.galeria {
+  position: relative;
+  height: 280px;
+}
+
+.galeriaFoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galeriaOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(transparent, $bg);
+}
+
+.galeriaDots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dotActive {
+  background: #fff;
+  width: 18px;
+  border-radius: 3px;
+}
+
+.semFoto {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  background: $surface;
+}
+
+// ─── CONTEÚDO ─────────────────────────────────────────────────────────────────
+.content {
+  padding: 16px 20px;
+}
+
+.tagRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.titulo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.local {
+  font-size: 13px;
+  color: $muted;
+}
+
+.valorBlock {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.valor {
+  font-size: 20px;
+  font-weight: 800;
+  color: $electric;
+  letter-spacing: -0.5px;
+}
+
+.valorHint {
+  font-size: 11px;
+  color: $muted;
+}
+
+// ─── CARACTERÍSTICAS ──────────────────────────────────────────────────────────
+.caracGrid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.carac {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+}
+
+.caracVal {
+  font-size: 16px;
+  font-weight: 800;
+  color: $white;
+}
+
+.caracLabel {
+  font-size: 11px;
+  color: $muted;
+}
+
+// ─── SEÇÕES ───────────────────────────────────────────────────────────────────
+.secao {
+  margin-bottom: 20px;
+}
+
+.descricao {
+  font-size: 14px;
+  color: $muted-light;
+  line-height: 1.7;
+}
+
+// ─── CORRETOR ─────────────────────────────────────────────────────────────────
+.corretorCard {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.corretorInfo {
+  flex: 1;
+}
+
+.corretorNome {
+  font-size: 16px;
+  font-weight: 700;
+  color: $white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.creciVerified {
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba($green, 0.15);
+  color: $green;
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+
+.corretorCreci {
+  font-size: 12px;
+  color: $muted;
+  margin-bottom: 2px;
+}
+
+.corretorCidade {
+  font-size: 12px;
+  color: $muted;
+  margin-bottom: 4px;
+}
+
+.corretorBio {
+  font-size: 13px;
+  color: $muted-light;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+// ─── STATS ────────────────────────────────────────────────────────────────────
+.statsRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.stat {
+  flex: 1;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.statVal {
+  font-size: 18px;
+  font-weight: 800;
+  color: $electric;
+}
+
+.statLabel {
+  font-size: 11px;
+  color: $muted;
+}
+
+// ─── STICKY ACTION ────────────────────────────────────────────────────────────
+.stickyAction {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  padding: 16px 20px 28px;
+  background: linear-gradient(transparent, $bg 20%);
+  z-index: 20;
+}
+
+.compradorActions {
+  display: flex;
+  gap: 10px;
+}
+
+.interesseBtn {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, $electric, #0066CC);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba($electric, 0.35);
+  transition: all 0.2s;
+
+  &:hover { opacity: 0.9; }
+  &:active { transform: scale(0.98); }
+  &:disabled { opacity: 0.6; cursor: wait; }
+}
+
+.falarBtn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid $electric;
+  background: rgba($electric, 0.1);
+  color: $electric;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) { background: rgba($electric, 0.2); }
+  &:disabled { opacity: 0.5; cursor: wait; }
+}
+
+.interesseAtivo {
+  background: rgba($green, 0.15) !important;
+  color: $green !important;
+  box-shadow: none !important;
+  border: 1px solid rgba($green, 0.3) !important;
+}
+
+.corretorActions {
+  text-align: center;
+}
+
+.ownLabel {
+  font-size: 14px;
+  color: $muted;
+  padding: 12px;
+  background: $surface;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.corretorMsg {
+  font-size: 13px;
+  color: $muted;
+  text-align: center;
+  padding: 14px;
+  background: $surface;
+  border-radius: 12px;
+}

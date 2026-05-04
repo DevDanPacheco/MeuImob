@@ -1,0 +1,114 @@
+@import '../../styles/variables';
+
+// ─── LOADING ──────────────────────────────────────────────────────────────────
+.loadingFull {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid $border;
+  border-top-color: $electric;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ─── EMPTY ────────────────────────────────────────────────────────────────────
+.emptyState { text-align: center; padding: 60px 20px; }
+.emptyIcon  { font-size: 52px; margin-bottom: 14px; }
+.emptyTitle { font-size: 17px; font-weight: 700; color: $white; margin-bottom: 6px; }
+.emptyDesc  { font-size: 13px; color: $muted; line-height: 1.6; max-width: 260px; margin: 0 auto; }
+
+// ─── CHAT ITEM ────────────────────────────────────────────────────────────────
+.chatItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid $border;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 4px;
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: rgba($electric, 0.04); }
+}
+
+.chatItemNaoLido {
+  background: rgba($electric, 0.04);
+}
+
+.chatInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.chatTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.chatNome {
+  font-size: 14px;
+  font-weight: 700;
+  color: $white;
+}
+
+.chatTempo {
+  font-size: 11px;
+  color: $muted;
+  flex-shrink: 0;
+}
+
+.chatAnuncio {
+  font-size: 11px;
+  color: $electric;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chatPreview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chatUltima {
+  font-size: 13px;
+  color: $muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.chatUltimaNaoLida {
+  color: $white;
+  font-weight: 600;
+}
+
+.naoLidasBadge {
+  background: $electric;
+  color: $white;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  flex-shrink: 0;
+}

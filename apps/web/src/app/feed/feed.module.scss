@@ -1,0 +1,280 @@
+@import '../../styles/variables';
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// ─── LOADING ──────────────────────────────────────────────────────────────────
+.loadingRow {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid $border;
+  border-top-color: $electric;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── SECTION HEADER ───────────────────────────────────────────────────────────
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  margin-top: 6px;
+}
+
+.verTodas {
+  background: none;
+  border: none;
+  color: $electric;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+// ─── CARD DE SOLICITAÇÃO ──────────────────────────────────────────────────────
+.solicitacaoCard {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.1s;
+
+  &:hover {
+    border-color: rgba($electric, 0.4);
+    transform: translateY(-1px);
+  }
+}
+
+.solicitacaoThumb {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.solicitacaoBody {
+  padding: 14px;
+}
+
+.solicitacaoTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.solicitacaoTitulo {
+  font-size: 15px;
+  font-weight: 700;
+  color: $white;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.solicitacaoLocal {
+  font-size: 12px;
+  color: $muted;
+  margin-bottom: 8px;
+}
+
+.solicitacaoFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.solicitacaoValor {
+  font-size: 15px;
+  font-weight: 800;
+  color: $electric;
+}
+
+.solicitacaoPropostas {
+  font-size: 12px;
+  color: $muted;
+  font-weight: 600;
+}
+
+.solicitacaoLocal {
+  font-size: 12px;
+  color: $muted;
+  margin-bottom: 6px;
+}
+
+.thumbPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: $surface;
+}
+
+// ─── QUICK ACTIONS (CORRETOR) ─────────────────────────────────────────────────
+.quickActions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.quickBtn {
+  flex: 1;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 14px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: $white;
+  transition: all 0.2s;
+
+  span:first-child { font-size: 26px; }
+  &:hover { border-color: rgba($electric, 0.4); background: rgba($electric, 0.05); }
+}
+
+.totalBadge {
+  background: rgba($electric, 0.15);
+  color: $electric;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.notifBtn {
+  position: relative;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  transition: background 0.2s;
+
+  &:hover { background: rgba($electric, 0.1); }
+}
+
+.navBadge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: $red;
+  color: $white;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.notifBadge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  background: $red;
+  color: $white;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.greeting {
+  margin-bottom: 20px;
+}
+
+.greetingLabel {
+  font-size: 13px;
+  color: $muted;
+}
+
+.greetingName {
+  font-size: 22px;
+  font-weight: 800;
+  color: $white;
+  margin-top: 2px;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 20px;
+  margin-top: 8px;
+}
+
+.emptyIcon {
+  font-size: 52px;
+  margin-bottom: 14px;
+}
+
+.emptyTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: $white;
+  margin-bottom: 8px;
+}
+
+.emptyDesc {
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.6;
+  max-width: 260px;
+}
+
+// ─── ANALYTICS LINK ───────────────────────────────────────────────────────────
+.statBoxesClickable {
+  cursor: pointer;
+  flex-wrap: wrap;
+  transition: opacity 0.2s;
+  &:hover { opacity: 0.85; }
+}
+
+.analyticsHint {
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  color: $electric;
+  font-weight: 600;
+  padding-top: 4px;
+  letter-spacing: 0.2px;
+}
